@@ -1,8 +1,16 @@
 #!/usr/bin/env python3
+# ============================================================
+# Configuration - Edit these values before use
+# 配置项 - 使用前请修改以下值
+# ============================================================
+API_BASE_URL = "http://127.0.0.1:8317"  # API server address / API 服务器地址
+API_KEY = "key"                          # Your API key / 你的 API 密钥
+MODEL = "gemini-3-pro-image-preview"     # Model name / 模型名称
+# ============================================================
+
 import argparse
 import base64
 import json
-import os
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -15,10 +23,6 @@ try:
 except ImportError:
     genai = None
     types = None
-
-API_KEY = os.getenv("IMAGE_API_KEY", "key")
-MODEL = os.getenv("IMAGE_MODEL", "gemini-3-pro-image-preview")
-API_BASE_URL = os.getenv("IMAGE_API_BASE_URL", "http://127.0.0.1:8317")
 
 VALID_ASPECT_RATIOS = ["1:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", "21:9"]
 VALID_RESOLUTIONS = ["1K", "2K", "4K"]
