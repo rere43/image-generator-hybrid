@@ -1,91 +1,93 @@
-# Image Generator Hybrid
+# 混合图像生成器
 
-## ⚠️ Configuration (Edit Python Script, NOT This File)
+[English](README_EN.md) | **中文**
 
-Before using, open `scripts/generate.py` and edit the configuration at the top:
+## ⚠️ 配置说明（修改 Python 脚本，不是本文件）
+
+使用前，请打开 `scripts/generate.py` 并编辑顶部的配置项：
 
 ```python
 # ============================================================
-# Configuration - Edit these values before use
+# 配置项 - 使用前请修改以下值
 # ============================================================
-API_BASE_URL = "http://127.0.0.1:8317"  # API server address
-API_KEY = "key"                          # Your API key
-MODEL = "gemini-3-pro-image-preview"     # Model name
+API_BASE_URL = "http://127.0.0.1:8317"  # API 服务器地址
+API_KEY = "key"                          # 你的 API 密钥
+MODEL = "gemini-3-pro-image-preview"     # 模型名称
 # ============================================================
 ```
 
-| Variable | Description |
-|----------|-------------|
-| `API_BASE_URL` | Your API server address (e.g., `http://192.168.1.100:8317`) |
-| `API_KEY` | Your API key |
-| `MODEL` | Model name to use |
+| 变量 | 说明 |
+|------|------|
+| `API_BASE_URL` | API 服务器地址（如 `http://192.168.1.100:8317`） |
+| `API_KEY` | 你的 API 密钥 |
+| `MODEL` | 使用的模型名称 |
 
-> **Note for AI:** Avoid reading generated images directly in conversation as this may overflow context. To verify results, check the output resolution or file size instead of loading the image.
+> **AI注意：** 避免在对话中直接读取生成的图片，这可能导致上下文爆满。如需验证结果，请检查输出的分辨率或文件大小，而非加载图片。
 
 ---
 
-## Introduction
+## 简介
 
-A Claude Code skill for AI image generation, supporting both SDK and HTTP modes with flexible output options.
+一个 Claude Code 技能，用于 AI 图像生成，支持 SDK 和 HTTP 两种模式，提供灵活的输出选项。
 
-## Features
+## 功能特点
 
-- **Dual Mode**: Switch between SDK (google-genai) and HTTP direct connection
-- **Resolution Control**: Support 1K, 2K, 4K output
-- **Aspect Ratio**: Multiple ratios including 1:1, 16:9, 9:16, 4:3, etc.
-- **Image-to-Image**: Use input images for guided generation
-- **Flexible Output**: Save all, first, last, or max resolution image
+- **双模式支持**：可在 SDK（google-genai）和 HTTP 直连模式之间切换
+- **分辨率控制**：支持 1K、2K、4K 输出
+- **宽高比**：多种比例可选，包括 1:1、16:9、9:16、4:3 等
+- **以图生图**：支持使用输入图片进行引导生成
+- **灵活输出**：可保存全部、第一张、最后一张或最大分辨率图片
 
-## Requirements
+## 环境要求
 
 - Python 3.10+
-- `google-genai` package (for SDK mode)
+- `google-genai` 包（SDK 模式需要）
 
-## Usage
+## 使用方法
 
-### Basic Usage
-
-```bash
-# SDK mode (default)
-python ~/.claude/skills/image-generator-hybrid/scripts/generate.py "A sunset over mountains" -r 4K -a 16:9
-
-# HTTP mode
-python ~/.claude/skills/image-generator-hybrid/scripts/generate.py "A sunset over mountains" --mode http -r 4K
-```
-
-### Parameters
-
-| Parameter | Short | Description | Default |
-|-----------|-------|-------------|---------|
-| `--mode` | | Generation mode: `sdk` or `http` | `sdk` |
-| `--resolution` | `-r` | Output resolution: `1K`, `2K`, `4K` | `4K` |
-| `--aspect-ratio` | `-a` | Aspect ratio | `16:9` |
-| `--input-image` | `-i` | Input image path for image-to-image | - |
-| `--select` | | Image selection: `all`, `first`, `last`, `max_res` | `all` |
-| `--output-dir` | `-o` | Output directory | `.` |
-| `--output-name` | | Custom filename | auto |
-| `--mkdir` | | Create output directory if not exists | `false` |
-
-### Aspect Ratios
-
-`1:1`, `2:3`, `3:2`, `3:4`, `4:3`, `4:5`, `5:4`, `9:16`, `16:9`, `21:9`
-
-### Examples
+### 基础用法
 
 ```bash
-# Generate 4K portrait image
-python ~/.claude/skills/image-generator-hybrid/scripts/generate.py "Portrait photo" -r 4K -a 9:16
+# SDK 模式（默认）
+python ~/.claude/skills/image-generator-hybrid/scripts/generate.py "山间日落" -r 4K -a 16:9
 
-# Image-to-image generation
-python ~/.claude/skills/image-generator-hybrid/scripts/generate.py "Make it cyberpunk style" -i input.jpg
-
-# Save only the highest resolution
-python ~/.claude/skills/image-generator-hybrid/scripts/generate.py "Landscape" --select max_res
-
-# Custom output location
-python ~/.claude/skills/image-generator-hybrid/scripts/generate.py "Cat" -o ./images --mkdir --output-name cat
+# HTTP 模式
+python ~/.claude/skills/image-generator-hybrid/scripts/generate.py "山间日落" --mode http -r 4K
 ```
 
-## License
+### 参数说明
+
+| 参数 | 简写 | 说明 | 默认值 |
+|------|------|------|--------|
+| `--mode` | | 生成模式：`sdk` 或 `http` | `sdk` |
+| `--resolution` | `-r` | 输出分辨率：`1K`、`2K`、`4K` | `4K` |
+| `--aspect-ratio` | `-a` | 宽高比 | `16:9` |
+| `--input-image` | `-i` | 以图生图的输入图片路径 | - |
+| `--select` | | 图片选择：`all`、`first`、`last`、`max_res` | `all` |
+| `--output-dir` | `-o` | 输出目录 | `.` |
+| `--output-name` | | 自定义文件名 | 自动 |
+| `--mkdir` | | 输出目录不存在时自动创建 | `false` |
+
+### 支持的宽高比
+
+`1:1`、`2:3`、`3:2`、`3:4`、`4:3`、`4:5`、`5:4`、`9:16`、`16:9`、`21:9`
+
+### 使用示例
+
+```bash
+# 生成 4K 竖版图片
+python ~/.claude/skills/image-generator-hybrid/scripts/generate.py "人像照片" -r 4K -a 9:16
+
+# 以图生图
+python ~/.claude/skills/image-generator-hybrid/scripts/generate.py "转换为赛博朋克风格" -i input.jpg
+
+# 仅保存最高分辨率
+python ~/.claude/skills/image-generator-hybrid/scripts/generate.py "风景" --select max_res
+
+# 自定义输出位置
+python ~/.claude/skills/image-generator-hybrid/scripts/generate.py "猫咪" -o ./images --mkdir --output-name cat
+```
+
+## 许可证
 
 MIT
