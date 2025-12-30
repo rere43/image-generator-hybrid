@@ -20,6 +20,8 @@ MODEL = "gemini-3-pro-image-preview"     # Model name
 | `API_KEY` | Your API key |
 | `MODEL` | Model name to use |
 
+> **Note for AI:** Avoid reading generated images directly in conversation as this may overflow context. To verify results, check the output resolution or file size instead of loading the image.
+
 ---
 
 ## Introduction

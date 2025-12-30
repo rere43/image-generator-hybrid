@@ -11,6 +11,7 @@ MODEL = "gemini-3-pro-image-preview"     # Model name / 模型名称
 import argparse
 import base64
 import json
+import os
 import sys
 from datetime import datetime
 from pathlib import Path
